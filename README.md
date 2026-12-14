@@ -80,6 +80,18 @@ pip install openpyxl ortools PySide6 reportlab
 python app.py
 ```
 
+### Jika Aplikasi Tidak Bisa Dibuka (Troubleshooting)
+- **Windows muncul *"Windows protected your PC"* (SmartScreen):** Klik **More info** → klik **Run anyway** (normal untuk aplikasi indie yang belum memiliki sertifikat berbayar).
+- **Linux `.AppImage` tidak merespons saat diklik ganda:** Pastikan sudah diberi izin eksekusi (`chmod +x JadwalinSekolah-x86_64.AppImage`) atau jalankan tanpa FUSE:
+  ```bash
+  ./JadwalinSekolah-x86_64.AppImage --appimage-extract-and-run
+  ```
+- **Linux muncul error `xcb` / `qt.qpa.plugin` / `libxcb-cursor`:** Pasang library grafis Qt6:
+  ```bash
+  sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0
+  ```
+- **Masih gagal dibuka di Linux?** Jalankan dari terminal (`jadwalin-sekolah` atau `./JadwalinSekolah-x86_64.AppImage`) untuk melihat pesan error-nya, lalu laporkan di tab **[Issues](https://github.com/anugrahamanu/jadwalin-sekolah/issues)**.
+
 ---
 
 ## 🇬🇧 English
@@ -136,6 +148,18 @@ source .venv/bin/activate
 pip install openpyxl ortools PySide6 reportlab
 python app.py
 ```
+
+### Troubleshooting (If the App Won't Open)
+- **Windows shows *"Windows protected your PC"* (SmartScreen):** Click **More info** → **Run anyway** (expected for unsigned indie apps).
+- **Linux `.AppImage` does not open on double-click:** Ensure it is executable (`chmod +x JadwalinSekolah-x86_64.AppImage`) or run without FUSE:
+  ```bash
+  ./JadwalinSekolah-x86_64.AppImage --appimage-extract-and-run
+  ```
+- **Linux shows `xcb` / `qt.qpa.plugin` / `libxcb-cursor` error:** Install the Qt6 XCB runtime libraries:
+  ```bash
+  sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0
+  ```
+- **Still having trouble?** Run from a terminal (`jadwalin-sekolah` or `./JadwalinSekolah-x86_64.AppImage`) to see the exact error message and report it under **[Issues](https://github.com/anugrahamanu/jadwalin-sekolah/issues)**.
 
 ---
 
