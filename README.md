@@ -15,7 +15,9 @@
 - **Kelola Guru & Rekap 24 JP**: Tambah, sisip, ubah nomor urut guru (`1..N`) secara aman, **Request Hari Libur Guru** + saran hari pengganti, info **Hari Libur**, dan tab **Rekap Beban Guru (Cek 24 JP / Sertifikasi)**.
 - **Ekspor PDF & Riwayat Versi**: Ekspor **PDF Induk** (A4 Landscape), **PDF Per Kelas**, **PDF Per Guru**, simpan/buka proyek `.jadwal.json`, **Riwayat Versi** (restore 1-klik), Undo/Redo, Pencarian Cepat, serta **Mode Terang & Mode Gelap**.
 
-### Cara Memasang (Windows)
+### Cara Memasang (Windows 10 / 11 — 64-bit)
+**Syarat sistem:** Windows 10 (64-bit) atau Windows 11 (64-bit). *(Tidak mendukung Windows 7/8/8.1 maupun 32-bit.)*
+
 1. Buka halaman **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
 2. Unduh file **`JadwalinSekolah_Setup.exe`**.
 3. Klik ganda `JadwalinSekolah_Setup.exe` → ikuti wizard (**Next → Pilih folder → Centang shortcut Desktop → Install → Finish**).
@@ -123,7 +125,9 @@ python app.py
 - **Teacher Management & 24-JP Workload Summary**: Safely add, insert, delete, and renumber teachers (`1..N`), **Teacher Day-Off Requests** with conflict-free reschedule suggestions, off-day tracking, and a **Workload Summary (24 JP)** tab.
 - **PDF Export & Version History**: Export **Master PDF** (A4 Landscape), **Per-Class PDF**, and **Per-Teacher PDF**, save/open `.jadwal.json` projects, **Version History** (1-click restore), Undo/Redo, Quick Search, and **Light / Dark Mode**.
 
-### How to Install (Windows)
+### How to Install (Windows 10 / 11 — 64-bit)
+**System requirement:** Windows 10 (64-bit) or Windows 11 (64-bit). *(Windows 7/8/8.1 and 32-bit are not supported.)*
+
 1. Go to the **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)** page.
 2. Download **`JadwalinSekolah_Setup.exe`**.
 3. Double-click `JadwalinSekolah_Setup.exe` and follow the installation wizard (**Next → Choose folder → Optional Desktop shortcut → Install → Finish**).
