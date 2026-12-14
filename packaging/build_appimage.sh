@@ -12,6 +12,8 @@ rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/bin"
 cp "$ROOT_DIR/dist/JadwalinSekolah" "$APPDIR/usr/bin/JadwalinSekolah"
 cp "$ROOT_DIR/packaging/jadwal-app.desktop" "$APPDIR/jadwal-app.desktop"
+python3 -c "from PIL import Image; Image.open('packaging/jadwal_icon.ico').save('$APPDIR/jadwal-app.png')"
+sed -i 's/^Terminal=false/Terminal=false\nIcon=jadwal-app/' "$APPDIR/jadwal-app.desktop"
 
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/usr/bin/env bash
