@@ -28,7 +28,16 @@
 - **Arch (`pacman`):** Arch Linux, Manjaro, EndeavourOS.
 - **openSUSE (`zypper`):** openSUSE Leap / Tumbleweed.
 
-**Opsi 1 — Langsung pakai AppImage (tanpa build):**
+**Opsi 1 — Install paket `.deb` (Paling mudah untuk MX Linux / Debian / Ubuntu / Linux Mint):**
+1. Unduh **`jadwalin-sekolah_1.0.0_amd64.deb`** dari **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
+2. Install lewat terminal (dependensi Qt6 otomatis terpasang):
+```bash
+sudo apt update
+sudo apt install -y ./jadwalin-sekolah_1.0.0_amd64.deb
+```
+3. Buka **Jadwalin Sekolah** dari menu aplikasi.
+
+**Opsi 2 — Langsung pakai AppImage (semua distro Linux):**
 1. Unduh **`JadwalinSekolah-x86_64.AppImage`** dari **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
 2. Jalankan di terminal:
 ```bash
@@ -80,7 +89,14 @@ bash packaging/build_appimage.sh
 - **Arch (`pacman`):** Arch Linux, Manjaro, EndeavourOS.
 - **openSUSE (`zypper`):** openSUSE Leap / Tumbleweed.
 
-**Option 1 — Run the pre-built AppImage:**
+**Option 1 — Install `.deb` package (Recommended for MX Linux / Debian / Ubuntu / Mint):**
+```bash
+# Download jadwalin-sekolah_1.0.0_amd64.deb from Releases v1.0.0, then:
+sudo apt update
+sudo apt install -y ./jadwalin-sekolah_1.0.0_amd64.deb
+```
+
+**Option 2 — Run the pre-built AppImage (all Linux distros):**
 ```bash
 # Download JadwalinSekolah-x86_64.AppImage from Releases v1.0.0, then:
 chmod +x JadwalinSekolah-x86_64.AppImage

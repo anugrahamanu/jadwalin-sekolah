@@ -49,15 +49,21 @@ jobs:
         run: |
           bash packaging/build_appimage.sh
 
-      - name: Upload AppImage as Workflow Artifact
+      - name: Build Debian/MX Linux .deb package
+        run: |
+          bash packaging/build_deb.sh
+
+      - name: Upload Linux Packages as Workflow Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: JadwalinSekolah-Linux-AppImage
-          path: dist/JadwalinSekolah-x86_64.AppImage
+          name: JadwalinSekolah-Linux-Packages
+          path: |
+            dist/JadwalinSekolah-x86_64.AppImage
+            dist/jadwalin-sekolah_1.0.0_amd64.deb
 
-      - name: Upload AppImage to GitHub Release
+      - name: Upload AppImage & .deb to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
-          gh release upload "$TAG" dist/JadwalinSekolah-x86_64.AppImage --clobber
+          gh release upload "$TAG" dist/JadwalinSekolah-x86_64.AppImage dist/jadwalin-sekolah_1.0.0_amd64.deb --clobber
