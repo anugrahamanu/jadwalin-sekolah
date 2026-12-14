@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jadwal-app"
+version = "0.1.0"
+description = "Aplikasi Penyusun Jadwal Pelajaran Otomatis (SMP)"
+requires-python = ">=3.11"
+dependencies = [
+    "openpyxl>=3.1.0",
+]
+
+[project.optional-dependencies]
+solver = ["ortools>=9.8"]
+ui = ["PySide6>=6.6"]
+pdf = ["reportlab>=4.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+jadwal-cli = "core.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

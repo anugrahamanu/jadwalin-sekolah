@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Jadwalin Sekolah
+Comment=Aplikasi Penyusun Jadwal Pelajaran Otomatis
+Exec=JadwalinSekolah
+Categories=Education;Office;
+Terminal=false
