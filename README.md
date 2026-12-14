@@ -92,6 +92,24 @@ python app.py
   ```
 - **Masih gagal dibuka di Linux?** Jalankan dari terminal (`jadwalin-sekolah` atau `./JadwalinSekolah-x86_64.AppImage`) untuk melihat pesan error-nya, lalu laporkan di tab **[Issues](https://github.com/anugrahamanu/jadwalin-sekolah/issues)**.
 
+### FAQ (Pertanyaan yang Sering Diajukan)
+1. **Apakah file Excel asli saya akan rusak atau tertimpa?**  
+   Tidak. Saat klik **Ekspor Excel**, aplikasi otomatis membuat file baru (`<nama>_REVISI.xlsx`) dan hanya mengubah nilai sel pelajaran tanpa merusak warna, merge, atau lebar kolom asli.
+2. **Apa fungsi Mode Kunci (`🔒`)?**  
+   Untuk menandai guru, kelas, hari, atau sel tertentu agar **tidak berubah** saat Anda menjalankan **Susun Otomatis** sekaligus melindunginya dari edit manual yang tidak sengaja.
+3. **Kenapa saat klik *Susun Otomatis* hasilnya *"Status: OPTIMAL, tidak ada sel yang berubah"*?**  
+   Karena solver bekerja dengan prinsip **perubahan seminimal mungkin**. Jika jadwal saat ini sudah bebas bentrok dan tidak melanggar aturan apa pun, mempertahankan jadwal sekarang sudah merupakan solusi optimal.
+4. **Apa bedanya *Simpan/Buka Proyek* (`.jadwal.json`) dengan *Impor/Ekspor Excel* (`.xlsx`)?**  
+   File `.jadwal.json` menyimpan seluruh kondisi kerja sementara termasuk **daftar kunci (`🔒`)** dan versi agar bisa dilanjutkan nanti. File `.xlsx` adalah file jadwal jadi untuk dibuka/dicetak di Excel.
+5. **Bagaimana jika ada guru yang minta libur di hari tertentu (mis. Rabu)?**  
+   Pilih guru di panel kanan tab **Guru** → klik **📅 Request Libur** → centang hari yang diminta kosong → klik **Cari Saran & Susun**. Aplikasi akan mencarikan saran pemindahan hari/jam bebas bentrok.
+6. **Bisakah membuat jadwal dari nol tanpa file Excel awal?**  
+   Bisa. Klik tombol **Jadwal Baru**, tentukan jumlah kelas VII/VIII/IX, tambahkan guru di panel kanan, lalu **klik 2x** pada sel jadwal untuk mengisinya.
+7. **Di Linux (MX Linux / Ubuntu / Mint), pilih `.deb` atau `.AppImage`?**  
+   Pilih **`.deb`** karena dependensi Qt6 dan pintasan menu aplikasi terpasang otomatis. Gunakan **`.AppImage`** jika memakai distro non-Debian (Fedora, Arch, Manjaro, openSUSE).
+8. **Apakah ada versi HP Android (`.apk`)?**  
+   Versi `v1.0.0` saat ini khusus desktop (**Windows & Linux**) agar nyaman mengelola tabel 18 kelas sekaligus.
+
 ---
 
 ## 🇬🇧 English
@@ -160,6 +178,24 @@ python app.py
   sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0
   ```
 - **Still having trouble?** Run from a terminal (`jadwalin-sekolah` or `./JadwalinSekolah-x86_64.AppImage`) to see the exact error message and report it under **[Issues](https://github.com/anugrahamanu/jadwalin-sekolah/issues)**.
+
+### FAQ (Frequently Asked Questions)
+1. **Will my original Excel file be overwritten or lose its formatting?**  
+   No. **Export Excel** always writes to a new file (`<name>_REVISI.xlsx`) and updates only lesson cell values, preserving colors, merged cells, and column widths.
+2. **What is Lock Mode (`🔒`) for?**  
+   It protects specific teachers, classes, days, or cells from being modified during **Auto-Schedule** and prevents accidental manual edits.
+3. **Why does *Auto-Schedule* say *"OPTIMAL — no cells changed"*?**  
+   The solver minimizes changes from your current timetable. If your timetable already has 0 conflicts and violates no constraints, keeping it unchanged is already optimal.
+4. **What is the difference between *Save/Open Project* (`.jadwal.json`) and *Excel* (`.xlsx`)?**  
+   `.jadwal.json` saves your working draft including all **locks (`🔒`)** and version metadata. `.xlsx` is the final spreadsheet for sharing and printing.
+5. **How do I handle a teacher's day-off request?**  
+   Select the teacher in the **Guru** panel → click **📅 Request Libur** → check the requested day(s) → click **Cari Saran & Susun** to get conflict-free reschedule suggestions.
+6. **Can I create a timetable from scratch without an existing Excel file?**  
+   Yes. Click **Jadwal Baru**, choose the number of classes per grade, add teachers in the right panel, and **double-click** any cell to assign a subject and teacher.
+7. **Should I download `.deb` or `.AppImage` on Linux?**  
+   Use **`.deb`** on MX Linux / Debian / Ubuntu / Mint (automatically installs Qt6 dependencies and menu shortcut). Use **`.AppImage`** on Fedora, Arch, Manjaro, or openSUSE.
+8. **Is there an Android `.apk` version?**  
+   `v1.0.0` is desktop-only (**Windows & Linux**), designed for full multi-class timetable editing.
 
 ---
 
