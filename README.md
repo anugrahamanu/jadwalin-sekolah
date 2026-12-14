@@ -21,46 +21,63 @@
 3. Klik ganda `JadwalinSekolah_Setup.exe` → ikuti wizard (**Next → Pilih folder → Centang shortcut Desktop → Install → Finish**).
 4. Buka aplikasi **Jadwalin Sekolah** dari Desktop atau Start Menu.
 
-### Cara Memasang (Linux / MX Linux / Dari Source)
+### Cara Memasang di Linux (Lengkap)
 **Distro Linux yang didukung (64-bit `x86_64`):**
 - **Debian / Ubuntu (`apt`):** MX Linux, Ubuntu (22.04+), Linux Mint, Debian (12+), Pop!_OS, Zorin OS, Elementary OS.
 - **Fedora / RHEL (`dnf`):** Fedora Workstation, Rocky Linux, AlmaLinux.
 - **Arch (`pacman`):** Arch Linux, Manjaro, EndeavourOS.
 - **openSUSE (`zypper`):** openSUSE Leap / Tumbleweed.
 
-**Opsi 1 — Install paket `.deb` (Paling mudah untuk MX Linux / Debian / Ubuntu / Linux Mint):**
+#### Cara 1 — Paket `.deb` (Direkomendasikan untuk MX Linux, Debian, Ubuntu, Linux Mint)
 1. Unduh **`jadwalin-sekolah_1.0.0_amd64.deb`** dari **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
-2. Install lewat terminal (dependensi Qt6 otomatis terpasang):
-```bash
-sudo apt update
-sudo apt install -y ./jadwalin-sekolah_1.0.0_amd64.deb
-```
-3. Buka **Jadwalin Sekolah** dari menu aplikasi.
+2. Buka terminal di folder `Downloads` (tempat file diunduh), lalu jalankan:
+   ```bash
+   sudo apt update
+   sudo apt install -y ./jadwalin-sekolah_1.0.0_amd64.deb
+   ```
+   *(Dependensi grafis Qt6 seperti `libxcb-cursor0`, `libegl1`, `libgl1`, dan pintasan menu aplikasi akan terpasang otomatis.)*
+3. Buka **Jadwalin Sekolah** dari **Menu Aplikasi → Education / Office**, atau ketik `jadwalin-sekolah` di terminal.
+4. **Cara Uninstall (jika perlu):**
+   ```bash
+   sudo apt remove -y jadwalin-sekolah
+   ```
 
-**Opsi 2 — Langsung pakai AppImage (semua distro Linux):**
+#### Cara 2 — AppImage (Semua Distro Linux: Fedora, Arch/Manjaro, openSUSE, MX Linux, dll.)
 1. Unduh **`JadwalinSekolah-x86_64.AppImage`** dari **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
-2. Jalankan di terminal:
-```bash
-chmod +x JadwalinSekolah-x86_64.AppImage
-# Khusus Debian/Ubuntu/MX Linux jika belum ada library Qt6/FUSE:
-sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libfuse2
-./JadwalinSekolah-x86_64.AppImage
-```
+2. Beri izin eksekusi (klik kanan file → **Properties → Permissions → Allow executing file as program**), atau lewat terminal:
+   ```bash
+   chmod +x JadwalinSekolah-x86_64.AppImage
+   ```
+3. Pasang library pendukung Qt6 (jika belum ada di sistem):
+   - **MX Linux / Debian / Ubuntu / Mint:**
+     ```bash
+     sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libfuse2
+     ```
+   - **Fedora:**
+     ```bash
+     sudo dnf install -y xcb-util-cursor mesa-libEGL mesa-libGL libxkbcommon-x11 fuse-libs
+     ```
+   - **Arch / Manjaro:**
+     ```bash
+     sudo pacman -S --needed xcb-util-cursor mesa libxkbcommon-x11 fuse2
+     ```
+4. Jalankan aplikasi (klik ganda atau lewat terminal):
+   ```bash
+   ./JadwalinSekolah-x86_64.AppImage
+   ```
+   *(Jika muncul error FUSE di Debian/MX Linux terbaru, jalankan tanpa FUSE dengan: `./JadwalinSekolah-x86_64.AppImage --appimage-extract-and-run`)*
 
-**Opsi 2 — Jalankan dari source / build manual:**
+#### Cara 3 — Menjalankan dari Kode Sumber (*Source Code*)
 ```bash
 git clone https://github.com/anugrahamanu/jadwalin-sekolah.git
 cd jadwalin-sekolah
 sudo apt update && sudo apt install -y python3-venv python3-pip libxcb-cursor0 libegl1 libgl1
 python3 -m venv .venv
 source .venv/bin/activate
-pip install openpyxl ortools PySide6 reportlab pyinstaller
+pip install openpyxl ortools PySide6 reportlab
 
 # Jalankan langsung:
 python app.py
-
-# Atau build menjadi AppImage:
-bash packaging/build_appimage.sh
 ```
 
 ---
@@ -82,42 +99,42 @@ bash packaging/build_appimage.sh
 3. Double-click `JadwalinSekolah_Setup.exe` and follow the installation wizard (**Next → Choose folder → Optional Desktop shortcut → Install → Finish**).
 4. Launch **Jadwalin Sekolah** from your Desktop or Start Menu.
 
-### How to Install (Linux / From Source)
+### How to Install on Linux (Complete Guide)
 **Supported Linux distributions (64-bit `x86_64`):**
 - **Debian / Ubuntu (`apt`):** MX Linux, Ubuntu (22.04+), Linux Mint, Debian (12+), Pop!_OS, Zorin OS, Elementary OS.
 - **Fedora / RHEL (`dnf`):** Fedora Workstation, Rocky Linux, AlmaLinux.
 - **Arch (`pacman`):** Arch Linux, Manjaro, EndeavourOS.
 - **openSUSE (`zypper`):** openSUSE Leap / Tumbleweed.
 
-**Option 1 — Install `.deb` package (Recommended for MX Linux / Debian / Ubuntu / Mint):**
-```bash
-# Download jadwalin-sekolah_1.0.0_amd64.deb from Releases v1.0.0, then:
-sudo apt update
-sudo apt install -y ./jadwalin-sekolah_1.0.0_amd64.deb
-```
+#### Option 1 — `.deb` Package (Recommended for MX Linux, Debian, Ubuntu, Linux Mint)
+1. Download **`jadwalin-sekolah_1.0.0_amd64.deb`** from **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
+2. Install via terminal (Qt6 dependencies and app menu entry are installed automatically):
+   ```bash
+   sudo apt update
+   sudo apt install -y ./jadwalin-sekolah_1.0.0_amd64.deb
+   ```
+3. Launch **Jadwalin Sekolah** from the Application Menu or run `jadwalin-sekolah`.
+4. **Uninstall:** `sudo apt remove -y jadwalin-sekolah`
 
-**Option 2 — Run the pre-built AppImage (all Linux distros):**
-```bash
-# Download JadwalinSekolah-x86_64.AppImage from Releases v1.0.0, then:
-chmod +x JadwalinSekolah-x86_64.AppImage
-sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libfuse2
-./JadwalinSekolah-x86_64.AppImage
-```
+#### Option 2 — AppImage (All Linux Distros)
+1. Download **`JadwalinSekolah-x86_64.AppImage`** from **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
+2. Make it executable and run:
+   ```bash
+   chmod +x JadwalinSekolah-x86_64.AppImage
+   # Debian/Ubuntu/MX Linux Qt6 & FUSE libs:
+   sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libfuse2
+   ./JadwalinSekolah-x86_64.AppImage
+   ```
+   *(If FUSE is unavailable, run `./JadwalinSekolah-x86_64.AppImage --appimage-extract-and-run`)*
 
-**Option 2 — Run from source:**
+#### Option 3 — Run from Source
 ```bash
 git clone https://github.com/anugrahamanu/jadwalin-sekolah.git
 cd jadwalin-sekolah
 python3 -m venv .venv
 source .venv/bin/activate
 pip install openpyxl ortools PySide6 reportlab
-
-# Run directly:
 python app.py
-
-# Or build a Linux AppImage:
-pip install pyinstaller
-bash packaging/build_appimage.sh
 ```
 
 ---
