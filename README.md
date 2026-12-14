@@ -15,6 +15,15 @@
 - **Kelola Guru & Rekap 24 JP**: Tambah, sisip, ubah nomor urut guru (`1..N`) secara aman, **Request Hari Libur Guru** + saran hari pengganti, info **Hari Libur**, dan tab **Rekap Beban Guru (Cek 24 JP / Sertifikasi)**.
 - **Ekspor PDF & Riwayat Versi**: Ekspor **PDF Induk** (A4 Landscape), **PDF Per Kelas**, **PDF Per Guru**, simpan/buka proyek `.jadwal.json`, **Riwayat Versi** (restore 1-klik), Undo/Redo, Pencarian Cepat, serta **Mode Terang & Mode Gelap**.
 
+### Persyaratan Sistem (System Requirements)
+| Komponen | Minimal | Rekomendasi |
+|---|---|---|
+| **Sistem Operasi** | Windows 10 (64-bit) / Linux 64-bit (`x86_64`) | Windows 11 (64-bit) / MX Linux, Ubuntu 22.04+, Linux Mint, Debian 12+ |
+| **Prosesor (CPU)** | Dual-Core 64-bit (Intel Core i3 / AMD Ryzen 3 / setara) | Quad-Core+ (Intel Core i5 / AMD Ryzen 5+, optimal untuk solver CP-SAT multi-thread) |
+| **RAM** | 4 GB | 8 GB atau lebih |
+| **Penyimpanan** | 300 MB ruang kosong | 500 MB ruang kosong (SSD) |
+| **Resolusi Layar** | 1280 × 720 (HD) | 1366 × 768 / 1920 × 1080 (Full HD) |
+
 ### Cara Memasang (Windows 10 / 11 — 64-bit)
 **Syarat sistem:** Windows 10 (64-bit) atau Windows 11 (64-bit). *(Tidak mendukung Windows 7/8/8.1 maupun 32-bit.)*
 
@@ -124,6 +133,15 @@ python app.py
 - **Auto-Scheduling & Lock Modes (`🔒`)**: Supports *Lock All*, *Partial Lock* (Teacher / Class / Day / Cell), and *Free* modes with minimal-change optimization and `INFEASIBLE` conflict explanations.
 - **Teacher Management & 24-JP Workload Summary**: Safely add, insert, delete, and renumber teachers (`1..N`), **Teacher Day-Off Requests** with conflict-free reschedule suggestions, off-day tracking, and a **Workload Summary (24 JP)** tab.
 - **PDF Export & Version History**: Export **Master PDF** (A4 Landscape), **Per-Class PDF**, and **Per-Teacher PDF**, save/open `.jadwal.json` projects, **Version History** (1-click restore), Undo/Redo, Quick Search, and **Light / Dark Mode**.
+
+### System Requirements
+| Component | Minimum | Recommended |
+|---|---|---|
+| **OS** | Windows 10 (64-bit) / Linux 64-bit (`x86_64`) | Windows 11 (64-bit) / MX Linux, Ubuntu 22.04+, Linux Mint, Debian 12+ |
+| **Processor (CPU)** | Dual-Core 64-bit (Intel Core i3 / AMD Ryzen 3 or equivalent) | Quad-Core+ (Intel Core i5 / AMD Ryzen 5+, faster multi-thread CP-SAT solver) |
+| **RAM** | 4 GB | 8 GB or higher |
+| **Storage** | 300 MB free space | 500 MB free space (SSD) |
+| **Display** | 1280 × 720 (HD) | 1366 × 768 / 1920 × 1080 (Full HD) |
 
 ### How to Install (Windows 10 / 11 — 64-bit)
 **System requirement:** Windows 10 (64-bit) or Windows 11 (64-bit). *(Windows 7/8/8.1 and 32-bit are not supported.)*
