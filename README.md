@@ -37,6 +37,13 @@ python app.py
 bash packaging/build_appimage.sh
 ```
 
+> **Tips Linux / MX Linux (jika AppImage tidak mau terbuka):**
+> ```bash
+> chmod +x JadwalinSekolah-x86_64.AppImage
+> sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libfuse2
+> ./JadwalinSekolah-x86_64.AppImage
+> ```
+
 ---
 
 ## 🇬🇧 English
