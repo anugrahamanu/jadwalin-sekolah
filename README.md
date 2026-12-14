@@ -22,6 +22,23 @@
 4. Buka aplikasi **Jadwalin Sekolah** dari Desktop atau Start Menu.
 
 ### Cara Memasang (Linux / MX Linux / Dari Source)
+**Distro Linux yang didukung (64-bit `x86_64`):**
+- **Debian / Ubuntu (`apt`):** MX Linux, Ubuntu (22.04+), Linux Mint, Debian (12+), Pop!_OS, Zorin OS, Elementary OS.
+- **Fedora / RHEL (`dnf`):** Fedora Workstation, Rocky Linux, AlmaLinux.
+- **Arch (`pacman`):** Arch Linux, Manjaro, EndeavourOS.
+- **openSUSE (`zypper`):** openSUSE Leap / Tumbleweed.
+
+**Opsi 1 — Langsung pakai AppImage (tanpa build):**
+1. Unduh **`JadwalinSekolah-x86_64.AppImage`** dari **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
+2. Jalankan di terminal:
+```bash
+chmod +x JadwalinSekolah-x86_64.AppImage
+# Khusus Debian/Ubuntu/MX Linux jika belum ada library Qt6/FUSE:
+sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libfuse2
+./JadwalinSekolah-x86_64.AppImage
+```
+
+**Opsi 2 — Jalankan dari source / build manual:**
 ```bash
 git clone https://github.com/anugrahamanu/jadwalin-sekolah.git
 cd jadwalin-sekolah
@@ -36,13 +53,6 @@ python app.py
 # Atau build menjadi AppImage:
 bash packaging/build_appimage.sh
 ```
-
-> **Tips Linux / MX Linux (jika AppImage tidak mau terbuka):**
-> ```bash
-> chmod +x JadwalinSekolah-x86_64.AppImage
-> sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libfuse2
-> ./JadwalinSekolah-x86_64.AppImage
-> ```
 
 ---
 
@@ -64,6 +74,21 @@ bash packaging/build_appimage.sh
 4. Launch **Jadwalin Sekolah** from your Desktop or Start Menu.
 
 ### How to Install (Linux / From Source)
+**Supported Linux distributions (64-bit `x86_64`):**
+- **Debian / Ubuntu (`apt`):** MX Linux, Ubuntu (22.04+), Linux Mint, Debian (12+), Pop!_OS, Zorin OS, Elementary OS.
+- **Fedora / RHEL (`dnf`):** Fedora Workstation, Rocky Linux, AlmaLinux.
+- **Arch (`pacman`):** Arch Linux, Manjaro, EndeavourOS.
+- **openSUSE (`zypper`):** openSUSE Leap / Tumbleweed.
+
+**Option 1 — Run the pre-built AppImage:**
+```bash
+# Download JadwalinSekolah-x86_64.AppImage from Releases v1.0.0, then:
+chmod +x JadwalinSekolah-x86_64.AppImage
+sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libfuse2
+./JadwalinSekolah-x86_64.AppImage
+```
+
+**Option 2 — Run from source:**
 ```bash
 git clone https://github.com/anugrahamanu/jadwalin-sekolah.git
 cd jadwalin-sekolah
