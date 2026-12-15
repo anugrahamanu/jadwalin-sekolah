@@ -18,7 +18,7 @@
 ### Persyaratan Sistem (System Requirements)
 | Komponen | Minimal | Rekomendasi |
 |---|---|---|
-| **Sistem Operasi** | Windows 10 (64-bit) / Linux 64-bit (`x86_64`) | Windows 11 (64-bit) / MX Linux, Ubuntu 22.04+, Linux Mint, Debian 12+ |
+| **Sistem Operasi** | Windows 10 (64-bit) / Linux 64-bit (`x86_64`, **GLIBC ≥ 2.35**) | Windows 11 (64-bit) / MX Linux 23+, Ubuntu 22.04+, Linux Mint 21+, Debian 12+ |
 | **Prosesor (CPU)** | Dual-Core 64-bit (Intel Core i3 / AMD Ryzen 3 / setara) | Quad-Core+ (Intel Core i5 / AMD Ryzen 5+, optimal untuk solver CP-SAT multi-thread) |
 | **RAM** | 4 GB | 8 GB atau lebih |
 | **Penyimpanan** | 300 MB ruang kosong | 500 MB ruang kosong (SSD) |
@@ -140,7 +140,7 @@ python app.py
 ### System Requirements
 | Component | Minimum | Recommended |
 |---|---|---|
-| **OS** | Windows 10 (64-bit) / Linux 64-bit (`x86_64`) | Windows 11 (64-bit) / MX Linux, Ubuntu 22.04+, Linux Mint, Debian 12+ |
+| **OS** | Windows 10 (64-bit) / Linux 64-bit (`x86_64`, **GLIBC ≥ 2.35**) | Windows 11 (64-bit) / MX Linux 23+, Ubuntu 22.04+, Linux Mint 21+, Debian 12+ |
 | **Processor (CPU)** | Dual-Core 64-bit (Intel Core i3 / AMD Ryzen 3 or equivalent) | Quad-Core+ (Intel Core i5 / AMD Ryzen 5+, faster multi-thread CP-SAT solver) |
 | **RAM** | 4 GB | 8 GB or higher |
 | **Storage** | 300 MB free space | 500 MB free space (SSD) |
