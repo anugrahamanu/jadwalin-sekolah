@@ -102,6 +102,11 @@ python app.py
   sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0
   ```
 - **Linux muncul error `GLIBC_2.38 not found` (Debian 12 / MX Linux 23 / Ubuntu 22.04 atau Linux lama):**
+  - Cara cek versi GLIBC di terminal Linux Anda:
+    ```bash
+    ldd --version
+    ```
+    *(Lihat angka versi pada baris pertama, mis. `ldd (Debian GLIBC 2.36...)` → berarti versi GLIBC Anda `2.36`.)*
   - Paket `.deb` & `.AppImage` terbaru sudah dibangun dengan **Ubuntu 22.04 (GLIBC 2.35)** sehingga kompatibel di Debian 12 / MX Linux 23 (GLIBC 2.36) ke atas. Unduh ulang file terbaru dari **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
   - Jika sistem Anda memakai distro sangat lama (**GLIBC < 2.35**), jangan paksa upgrade GLIBC sistem — cukup jalankan langsung dari **kode sumber** (Cara 3 di atas) menggunakan `python3 -m venv .venv` dan `python app.py`.
 - **Masih gagal dibuka di Linux?** Jalankan dari terminal (`jadwalin-sekolah` atau `./JadwalinSekolah-x86_64.AppImage`) untuk melihat pesan error-nya, lalu laporkan di tab **[Issues](https://github.com/anugrahamanu/jadwalin-sekolah/issues)**.
@@ -203,6 +208,11 @@ python app.py
   sudo apt update && sudo apt install -y libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0
   ```
 - **Linux shows `GLIBC_2.38 not found` (Debian 12 / MX Linux 23 / older distros):**
+  - How to check your GLIBC version in the Linux terminal:
+    ```bash
+    ldd --version
+    ```
+    *(Check the version number on the first line, e.g. `ldd (Debian GLIBC 2.36...)` → your GLIBC version is `2.36`.)*
   - The latest `.deb` & `.AppImage` packages are built on **Ubuntu 22.04 (GLIBC 2.35)** for full compatibility with Debian 12 / MX Linux 23 (GLIBC 2.36) and newer. Please re-download from **[Releases v1.0.0](https://github.com/anugrahamanu/jadwalin-sekolah/releases/tag/v1.0.0)**.
   - If your distro has **GLIBC < 2.35**, do not force-upgrade system GLIBC — run directly from **source** (Option 3 above) using `python3 -m venv .venv` and `python app.py`.
 - **Still having trouble?** Run from a terminal (`jadwalin-sekolah` or `./JadwalinSekolah-x86_64.AppImage`) to see the exact error message and report it under **[Issues](https://github.com/anugrahamanu/jadwalin-sekolah/issues)**.
