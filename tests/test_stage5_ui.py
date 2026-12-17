@@ -28,10 +28,11 @@ def test_ui_muat_jadwal_tabs_dan_undo_redo() -> None:
     jadwal = baca_excel(FIXTURE)
     win.muat_jadwal_objek(jadwal)
 
-    # 3 tab kelas + Per Guru + Rekap Beban Guru + Lab & Olahraga + Bentrok & Masalah = 7 tab
-    assert win.tabs_utama.count() == 7
+    # 3 tab kelas + Per Guru + Rekap Beban Guru + Lab & Olahraga + Perubahan + Bentrok & Masalah = 8 tab
+    assert win.tabs_utama.count() == 8
     assert win.tbl_rekap.rowCount() == 41
     assert win.tbl_ruang.rowCount() > 0
+    assert win.tbl_perubahan.rowCount() == 0
     assert win.teacher_panel.table.rowCount() == 41
     assert win.list_masalah.count() == 0
 
@@ -48,6 +49,13 @@ def test_ui_muat_jadwal_tabs_dan_undo_redo() -> None:
 
     win.aksi_redo()
     assert win.jadwal.sel[("VII.A", 7)] == kode_b
+    # Sel yang berubah harus ditandai 🔄 di grid dan tercatat di tab Perubahan
+    assert win.tbl_perubahan.rowCount() == 2
+    grid7_cek = win._grids["KLS 7 "]
+    assert "🔄" in grid7_cek.item(1, 3).text()
+    assert "Sebelum:" in grid7_cek.item(1, 3).toolTip()
+    win._reset_tanda_perubahan()
+    assert win.tbl_perubahan.rowCount() == 0
 
     # Uji toggle kunci sel & proteksi edit manual pada sel terkunci
     win._toggle_kunci_sel("VII.A", 7)

@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMessageBox,
     QProgressDialog,
+    QPushButton,
     QSpinBox,
     QSplitter,
     QStyle,
@@ -324,6 +325,35 @@ class MainWindow(QMainWindow):
         self.tbl_ruang.itemDoubleClicked.connect(self._lompat_dari_ruang)
         rg_layout.addWidget(self.tbl_ruang)
 
+        # Tab Perubahan (Sebelum -> Sesudah)
+        self._tab_perubahan = QWidget()
+        pb_layout = QVBoxLayout(self._tab_perubahan)
+        pb_top = QHBoxLayout()
+        self.lbl_info_perubahan = QLabel("Belum ada perubahan jadwal dari kondisi awal.")
+        self.lbl_info_perubahan.setWordWrap(True)
+        self.btn_reset_tanda = QPushButton("✔ Tandai Sudah Ditinjau (Reset 🔄)")
+        self.btn_reset_tanda.clicked.connect(self._reset_tanda_perubahan)
+        pb_top.addWidget(self.lbl_info_perubahan, 1)
+        pb_top.addWidget(self.btn_reset_tanda)
+        pb_layout.addLayout(pb_top)
+
+        self.tbl_perubahan = QTableWidget(0, 5)
+        self.tbl_perubahan.setHorizontalHeaderLabels(
+            ["Kelas", "Hari", "Jam", "Sebelum (Kode & Guru)", "Sesudah (Kode & Guru)"]
+        )
+        self.tbl_perubahan.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.tbl_perubahan.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.tbl_perubahan.setWordWrap(True)
+        self.tbl_perubahan.verticalHeader().setVisible(False)
+        self.tbl_perubahan.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        self.tbl_perubahan.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        self.tbl_perubahan.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        self.tbl_perubahan.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        self.tbl_perubahan.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.Stretch)
+        self.tbl_perubahan.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+        self.tbl_perubahan.itemDoubleClicked.connect(self._lompat_dari_ruang)
+        pb_layout.addWidget(self.tbl_perubahan)
+
         # Panel kanan: tab Guru / Kunci / Pengganti
         self.tabs_kanan = QTabWidget()
         self.tabs_kanan.setMinimumWidth(310)
@@ -378,6 +408,7 @@ class MainWindow(QMainWindow):
         self.tabs_utama.addTab(self._tab_per_guru, "Per Guru")
         self.tabs_utama.addTab(self._tab_rekap, "Rekap Beban Guru")
         self.tabs_utama.addTab(self._tab_ruang, "Lab & Olahraga")
+        self.tabs_utama.addTab(self._tab_perubahan, "Perubahan (🔄)")
         self.tabs_utama.addTab(self._tab_bentrok, "Bentrok & Masalah")
         self.segarkan_tampilan()
 
@@ -397,6 +428,13 @@ class MainWindow(QMainWindow):
 
         sel_terkunci = self._sel_terkunci_aktif()
 
+        sel_berubah_peta: dict[tuple[str, int], str | None] = {}
+        if self.jadwal_awal is not None:
+            for pos, kode_baru in self.jadwal.sel.items():
+                kode_lama = self.jadwal_awal.sel.get(pos)
+                if kode_lama != kode_baru:
+                    sel_berubah_peta[pos] = kode_lama
+
         sorot_cari = set(self._hasil_cari)
         for grid in self._grids.values():
             grid.muat_jadwal(
@@ -407,6 +445,7 @@ class MainWindow(QMainWindow):
                 mode_gelap=self.mode_gelap,
                 sel_cocok_cari=sorot_cari,
                 tampilkan_detail=self.tampilkan_detail_sel,
+                sel_berubah_peta=sel_berubah_peta,
             )
 
         self.teacher_panel.muat_jadwal(self.jadwal)
@@ -428,6 +467,7 @@ class MainWindow(QMainWindow):
         self._segarkan_tab_per_guru()
         self._segarkan_tab_rekap()
         self._segarkan_tab_ruang()
+        self._segarkan_tab_perubahan(sel_berubah_peta)
 
         # Segarkan daftar Bentrok & Masalah (beserta saran pemindahan untuk tiap bentrok)
         self.list_masalah.clear()
@@ -647,6 +687,55 @@ class MainWindow(QMainWindow):
         pos = item.data(Qt.ItemDataRole.UserRole)
         if isinstance(pos, tuple):
             self._lompat_ke_sel(pos[0], pos[1])
+
+    def _format_kode_dan_guru(self, kode: str | None) -> str:
+        if not kode:
+            return "(kosong)"
+        if self.jadwal is None:
+            return kode
+        parsed = parse_kode_pelajaran(kode)
+        if not parsed:
+            return kode
+        g = self.jadwal.guru.get(parsed[1])
+        return f"{kode} — {g.nama}" if g else kode
+
+    def _segarkan_tab_perubahan(self, sel_berubah_peta: dict[tuple[str, int], str | None]) -> None:
+        self.tbl_perubahan.setRowCount(0)
+        if self.jadwal is None or not sel_berubah_peta:
+            self.lbl_info_perubahan.setText("Belum ada perubahan jadwal dari kondisi awal.")
+            return
+        kelas_set = {kls for (kls, _) in sel_berubah_peta}
+        self.lbl_info_perubahan.setText(
+            f"<b>{len(sel_berubah_peta)} sel berubah di {len(kelas_set)} kelas</b> "
+            "(ditandai ikon 🔄 di grid; klik 2x baris untuk melompat ke sel)."
+        )
+        slot_map = self.jadwal.slot_by_baris()
+        for (kls, baris), kode_lama in sorted(sel_berubah_peta.items()):
+            s = slot_map.get(baris)
+            hari = s.hari if s else "-"
+            jam = str(s.jam_ke) if (s and s.jam_ke is not None) else str(baris)
+            kode_baru = self.jadwal.sel.get((kls, baris))
+            r = self.tbl_perubahan.rowCount()
+            self.tbl_perubahan.insertRow(r)
+            vals = [
+                kls,
+                hari,
+                jam,
+                self._format_kode_dan_guru(kode_lama),
+                self._format_kode_dan_guru(kode_baru),
+            ]
+            for c, teks in enumerate(vals):
+                item = QTableWidgetItem(teks)
+                item.setData(Qt.ItemDataRole.UserRole, (kls, baris))
+                if c in (0, 1, 2):
+                    item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                self.tbl_perubahan.setItem(r, c, item)
+
+    def _reset_tanda_perubahan(self) -> None:
+        if self.jadwal is None:
+            return
+        self.jadwal_awal = deepcopy(self.jadwal)
+        self.segarkan_tampilan()
 
     def _perbarui_status_bar(self, jumlah_bentrok: int = 0) -> None:
         if self.jadwal is None:

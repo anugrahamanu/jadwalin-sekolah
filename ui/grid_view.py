@@ -51,12 +51,14 @@ class ScheduleGridView(QTableWidget):
         mode_gelap: bool = False,
         sel_cocok_cari: set[tuple[str, int]] | None = None,
         tampilkan_detail: bool = True,
+        sel_berubah_peta: dict[tuple[str, int], str | None] | None = None,
     ) -> None:
         """Isi ulang tampilan grid dari objek Jadwal dengan warna teks & latar sesuai tema."""
         self._kelas_list = [k for k in jadwal.kelas if k.sheet == self.sheet_name]
         self._baris_list = [s.baris for s in jadwal.slots]
         sorot_kosong = sel_kosong_sorot or set()
         sorot_cari = sel_cocok_cari or set()
+        berubah_peta = sel_berubah_peta or {}
         palet = palet_aktif(mode_gelap)
 
         headers = ["Hari", "Jam", "Waktu"] + [k.kode for k in self._kelas_list]
@@ -116,6 +118,7 @@ class ScheduleGridView(QTableWidget):
                 kode = jadwal.sel.get(pos)
                 locked = pos in sel_terkunci
                 conflict = pos in sel_bentrok
+                berubah = pos in berubah_peta
 
                 label = kode or "(kosong)"
                 if kode and tampilkan_detail:
@@ -127,6 +130,8 @@ class ScheduleGridView(QTableWidget):
                         nama_singkat = g_obj.nama.split(",")[0].strip() if g_obj else f"Guru #{g_no_l}"
                         mapel_singkat = m_obj.nama if m_obj else huruf_l
                         label = f"{kode} • {mapel_singkat}\n{nama_singkat}"
+                if berubah:
+                    label = f"🔄 {label}"
                 if locked:
                     label = f"🔒 {label}"
 
@@ -134,16 +139,33 @@ class ScheduleGridView(QTableWidget):
                 item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 item.setData(Qt.ItemDataRole.UserRole, pos)
 
-                # Tooltip informatif
+                # Tooltip informatif (termasuk perbandingan Sebelum -> Sesudah jika berubah)
                 if kode:
                     parsed = parse_kode_pelajaran(kode)
                     if parsed:
                         huruf, g_no = parsed
                         mapel_nama = jadwal.mapel[huruf].nama if huruf in jadwal.mapel else huruf
                         guru_nama = jadwal.guru[g_no].nama if g_no in jadwal.guru else f"Guru #{g_no}"
-                        item.setToolTip(f"{kelas.kode} | {slot.hari} Jam {slot.jam_ke}\n{kode}: {mapel_nama} — {guru_nama}")
+                        tip = f"{kelas.kode} | {slot.hari} Jam {slot.jam_ke}\n{kode}: {mapel_nama} — {guru_nama}"
+                    else:
+                        tip = f"{kelas.kode} | {slot.hari} Jam {slot.jam_ke}\n{kode}"
                 else:
-                    item.setToolTip(f"{kelas.kode} | {slot.hari} Jam {slot.jam_ke}\nKosong (perlu guru pengganti)")
+                    tip = f"{kelas.kode} | {slot.hari} Jam {slot.jam_ke}\nKosong (perlu guru pengganti)"
+
+                if berubah:
+                    kode_lama = berubah_peta[pos]
+                    if kode_lama:
+                        p_lama = parse_kode_pelajaran(kode_lama)
+                        g_lama_nama = (
+                            jadwal.guru[p_lama[1]].nama
+                            if (p_lama and p_lama[1] in jadwal.guru)
+                            else ""
+                        )
+                        lama_str = f"{kode_lama} ({g_lama_nama})" if g_lama_nama else kode_lama
+                    else:
+                        lama_str = "(kosong)"
+                    tip += f"\n\n🔄 PERGANTIAN JADWAL:\nSebelum: {lama_str}\nSesudah: {kode or '(kosong)'}"
+                item.setToolTip(tip)
 
                 if conflict:
                     item.setBackground(QBrush(QColor(palet.latar_bentrok)))
@@ -152,6 +174,10 @@ class ScheduleGridView(QTableWidget):
                 elif pos in sorot_cari:
                     item.setBackground(QBrush(QColor("#FFB300" if not mode_gelap else "#E65100")))
                     item.setForeground(QBrush(QColor("#000000" if not mode_gelap else "#FFFFFF")))
+                    item.setFont(bold_font)
+                elif berubah:
+                    item.setBackground(QBrush(QColor("#C8E6C9" if not mode_gelap else "#1E4620")))
+                    item.setForeground(QBrush(QColor("#1B5E20" if not mode_gelap else "#C8E6C9")))
                     item.setFont(bold_font)
                 elif kode is None or pos in sorot_kosong:
                     item.setBackground(QBrush(QColor(palet.latar_kosong)))
